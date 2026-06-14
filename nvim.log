@@ -1,0 +1,7 @@
+WRN 2026-06-14T17:50:37.338 ?.4478     server_start:197: Failed to start server: operation not permitted: /var/folders/w9/b_4lh3x90kd0dg8pqqgb6ngh0000gn/T/nvim.patrickreichmann/0AVSXt/nvim.4478.0
+WRN 2026-06-14T19:58:32.641 ?.12798    server_start:197: Failed to start server: operation not permitted: /var/folders/w9/b_4lh3x90kd0dg8pqqgb6ngh0000gn/T/nvim.patrickreichmann/sOpIiJ/nvim.12798.0
+WRN 2026-06-14T20:59:10.296 ?.15578    server_start:197: Failed to start server: operation not permitted: /var/folders/w9/b_4lh3x90kd0dg8pqqgb6ngh0000gn/T/nvim.patrickreichmann/kByIB1/nvim.15578.0
+WRN 2026-06-14T21:37:06.198 ?.17106    server_start:197: Failed to start server: operation not permitted: /var/folders/w9/b_4lh3x90kd0dg8pqqgb6ngh0000gn/T/nvim.patrickreichmann/umxUqT/nvim.17106.0
+WRN 2026-06-14T21:37:06.210 ?.17107    server_start:197: Failed to start server: operation not permitted: /var/folders/w9/b_4lh3x90kd0dg8pqqgb6ngh0000gn/T/nvim.patrickreichmann/JBfcKJ/nvim.17107.0
+WRN 2026-06-14T22:45:53.425 ?.18443    server_start:197: Failed to start server: operation not permitted: /var/folders/w9/b_4lh3x90kd0dg8pqqgb6ngh0000gn/T/nvim.patrickreichmann/bNRaT0/nvim.18443.0
+WRN 2026-06-14T23:17:14.930 ?.20598    server_start:197: Failed to start server: operation not permitted: /var/folders/w9/b_4lh3x90kd0dg8pqqgb6ngh0000gn/T/nvim.patrickreichmann/fZ84s1/nvim.20598.0
