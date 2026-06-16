@@ -37,6 +37,14 @@ require('neo-tree').setup {
     window = {
       mappings = {
         ['\\'] = 'close_window',
+        ['n'] = {
+          'add',
+          config = {
+            show_path = 'none',
+          },
+        },
+        ['d'] = 'add_directory',
+        ['D'] = 'delete',
       },
     },
   },
