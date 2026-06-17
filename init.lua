@@ -709,6 +709,10 @@ do
     variableTypes = { enabled = false },
   }
 
+  local function frontend_root(bufnr, on_dir)
+    on_dir(vim.fs.root(bufnr, { 'package.json', '.git' }) or vim.fn.getcwd())
+  end
+
   ---@type table<string, vim.lsp.Config>
   local servers = {
     -- clangd = {},
@@ -735,6 +739,28 @@ do
           preferences = ts_preferences,
           inlayHints = ts_inlay_hints,
         },
+      },
+    },
+
+    html = {
+      root_dir = frontend_root,
+    },
+
+    cssls = {
+      root_dir = frontend_root,
+      settings = {
+        css = { validate = true, lint = { unknownAtRules = 'ignore' } },
+        scss = { validate = true, lint = { unknownAtRules = 'ignore' } },
+        less = { validate = true, lint = { unknownAtRules = 'ignore' } },
+      },
+    },
+
+    emmet_language_server = {
+      filetypes = { 'html', 'css', 'scss', 'less', 'javascriptreact', 'typescriptreact' },
+      root_dir = frontend_root,
+      init_options = {
+        showExpandedAbbreviation = 'always',
+        showSuggestionsAsSnippets = true,
       },
     },
 
@@ -789,18 +815,23 @@ do
   -- Automatically install LSPs and related tools to stdpath for Neovim
   require('mason').setup {}
 
-  -- Ensure the servers and tools above are installed
+  local lsp_servers = vim.tbl_keys(servers or {})
+  require('mason-lspconfig').setup {
+    ensure_installed = lsp_servers,
+    automatic_enable = false,
+  }
+
+  -- Ensure the tools above are installed
   --
   -- To check the current status of installed tools and/or manually install
   -- other tools, you can run
   --    :Mason
   --
   -- You can press `g?` for help in this menu.
-  local ensure_installed = vim.tbl_keys(servers or {})
-  vim.list_extend(ensure_installed, {
-    -- You can add other tools here that you want Mason to install
+  local ensure_installed = {
+    -- You can add other non-LSP tools here that you want Mason to install
     'oxfmt',
-  })
+  }
 
   require('mason-tool-installer').setup { ensure_installed = ensure_installed }
 
@@ -822,10 +853,14 @@ do
     format_on_save = function(bufnr)
       -- You can specify filetypes to autoformat on save here:
       local enabled_filetypes = {
+        css = true,
+        html = true,
         javascript = true,
         javascriptreact = true,
         json = true,
         jsonc = true,
+        less = true,
+        scss = true,
         typescript = true,
         typescriptreact = true,
       }
@@ -953,7 +988,7 @@ do
   vim.pack.add { { src = gh 'nvim-treesitter/nvim-treesitter', version = 'main' } }
 
   -- Ensure basic parsers are installed
-  local parsers = { 'bash', 'c', 'diff', 'html', 'javascript', 'json', 'lua', 'luadoc', 'markdown', 'markdown_inline', 'query', 'tsx', 'typescript', 'vim', 'vimdoc' }
+  local parsers = { 'bash', 'c', 'css', 'diff', 'html', 'javascript', 'json', 'lua', 'luadoc', 'markdown', 'markdown_inline', 'query', 'scss', 'tsx', 'typescript', 'vim', 'vimdoc' }
   require('nvim-treesitter').install(parsers)
 
   ---@param buf integer
