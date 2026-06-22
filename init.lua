@@ -720,7 +720,7 @@ do
     -- clangd = {},
     -- gopls = {},
     -- pyright = {},
-    -- rust_analyzer = {},
+    -- Rust is configured separately via rustaceanvim in `lua/custom/plugins/rust.lua`.
     --
     -- Some languages (like typescript) have entire language plugins that can be useful:
     --    https://github.com/pmizio/typescript-tools.nvim
@@ -771,6 +771,8 @@ do
     oxlint = {},
 
     stylua = {}, -- Used to format Lua code
+
+    taplo = {},
 
     -- Special Lua Config, as recommended by neovim help docs
     lua_ls = {
@@ -833,6 +835,8 @@ do
   local ensure_installed = {
     -- You can add other non-LSP tools here that you want Mason to install
     'oxfmt',
+    'codelldb',
+    'rust-analyzer',
   }
 
   require('mason-tool-installer').setup { ensure_installed = ensure_installed }
@@ -862,7 +866,9 @@ do
         json = true,
         jsonc = true,
         less = true,
+        rust = true,
         scss = true,
+        toml = true,
         typescript = true,
         typescriptreact = true,
       }
@@ -877,7 +883,6 @@ do
     },
     -- You can also specify external formatters in here.
     formatters_by_ft = {
-      -- rust = { 'rustfmt' },
       -- Conform can also run multiple formatters sequentially
       -- python = { "isort", "black" },
       --
@@ -886,6 +891,8 @@ do
       javascriptreact = { 'oxfmt' },
       json = { 'oxfmt' },
       jsonc = { 'oxfmt' },
+      rust = { 'rustfmt' },
+      toml = { 'taplo' },
       typescript = { 'oxfmt' },
       typescriptreact = { 'oxfmt' },
     },
@@ -936,13 +943,14 @@ do
       -- <c-n>/<c-p> or <up>/<down>: Select next/previous item
       -- <c-e>: Hide menu
       -- <c-k>: Toggle signature help
-      --
-      -- See `:help blink-cmp-config-keymap` for defining your own keymap
-      preset = 'default',
+	      --
+	      -- See `:help blink-cmp-config-keymap` for defining your own keymap
+	      preset = 'default',
+	      ['<CR>'] = { 'select_and_accept', 'fallback' },
 
-      -- For more advanced Luasnip keymaps (e.g. selecting choice nodes, expansion) see:
-      --    https://github.com/L3MON4D3/LuaSnip?tab=readme-ov-file#keymaps
-    },
+	      -- For more advanced Luasnip keymaps (e.g. selecting choice nodes, expansion) see:
+	      --    https://github.com/L3MON4D3/LuaSnip?tab=readme-ov-file#keymaps
+	    },
 
     appearance = {
       -- 'mono' (default) for 'Nerd Font Mono' or 'normal' for 'Nerd Font'
@@ -990,7 +998,7 @@ do
   vim.pack.add { { src = gh 'nvim-treesitter/nvim-treesitter', version = 'main' } }
 
   -- Ensure basic parsers are installed
-  local parsers = { 'bash', 'c', 'css', 'diff', 'html', 'javascript', 'json', 'lua', 'luadoc', 'markdown', 'markdown_inline', 'query', 'scss', 'tsx', 'typescript', 'vim', 'vimdoc' }
+  local parsers = { 'bash', 'c', 'css', 'diff', 'html', 'javascript', 'json', 'lua', 'luadoc', 'markdown', 'markdown_inline', 'query', 'rust', 'scss', 'toml', 'tsx', 'typescript', 'vim', 'vimdoc' }
   require('nvim-treesitter').install(parsers)
 
   ---@param buf integer
