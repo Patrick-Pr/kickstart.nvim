@@ -9,7 +9,7 @@ This Neovim config uses:
 - `conform.nvim` with `rustfmt` for format-on-save
 - `nvim-treesitter` for Rust and TOML parsing/highlighting
 - `nvim-dap` + `dap-ui` for debugging
-- `lldb-dap` from Xcode when available, otherwise Mason `codelldb`
+- `rustaceanvim` auto-detects the Rust debug adapter, preferring Mason `codelldb`
 - `crates.nvim` for `Cargo.toml`
 - `bacon` for background re-check/rebuild on save
 

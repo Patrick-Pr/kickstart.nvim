@@ -2,37 +2,6 @@ local function cargo_root(bufnr)
   return vim.fs.root(bufnr or 0, { 'Cargo.toml', '.git' }) or vim.fn.getcwd()
 end
 
-local function resolve_lldb_dap()
-  local xcrun = vim.fn.exepath 'xcrun'
-  if xcrun ~= '' then
-    local result = vim.system({ xcrun, '--find', 'lldb-dap' }, { text = true }):wait()
-    if result.code == 0 then
-      local path = vim.trim(result.stdout or '')
-      if path ~= '' then
-        return {
-          type = 'executable',
-          command = path,
-          name = 'lldb',
-        }
-      end
-    end
-  end
-
-  local mason_codelldb = vim.fs.joinpath(vim.fn.stdpath 'data', 'mason', 'bin', 'codelldb')
-  if vim.fn.executable(mason_codelldb) == 1 then
-    return {
-      type = 'server',
-      port = '${port}',
-      executable = {
-        command = mason_codelldb,
-        args = { '--port', '${port}' },
-      },
-    }
-  end
-end
-
-local rust_dap_adapter = resolve_lldb_dap()
-
 vim.g.rustaceanvim = {
   tools = {
     test_executor = 'background',
@@ -54,12 +23,6 @@ vim.g.rustaceanvim = {
     },
   },
 }
-
-if rust_dap_adapter then
-  vim.g.rustaceanvim.dap = {
-    adapter = rust_dap_adapter,
-  }
-end
 
 vim.pack.add {
   'https://github.com/mrcjkb/rustaceanvim',
