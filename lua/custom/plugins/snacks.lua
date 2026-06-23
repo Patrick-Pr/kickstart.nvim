@@ -118,14 +118,35 @@ snacks.setup {
   },
 }
 
-local function toggle_terminal()
-  snacks.terminal.toggle(vim.o.shell, {
+local function terminal_opts()
+  return {
     cwd = vim.fn.getcwd(),
     win = {
       position = 'float',
       border = 'rounded',
+      keys = {
+        term_normal = false,
+        hide_terminal = {
+          '<Esc>',
+          function(self)
+            self:hide()
+          end,
+          mode = 't',
+          desc = 'Hide terminal',
+        },
+      },
     },
-  })
+  }
 end
 
-vim.keymap.set({ 'n', 't' }, '<leader>tt', toggle_terminal, { desc = '[T]oggle [T]erminal' })
+local function focus_terminal()
+  local terminal, created = snacks.terminal.get(vim.o.shell, terminal_opts())
+  if created or not terminal:valid() then
+    terminal:show():focus()
+    return
+  end
+
+  terminal:focus()
+end
+
+vim.keymap.set({ 'n', 't' }, '<leader>tt', focus_terminal, { desc = '[T]erminal' })
